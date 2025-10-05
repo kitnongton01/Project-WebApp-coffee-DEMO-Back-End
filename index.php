@@ -2,6 +2,9 @@
 <html lang="en">
 
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <meta charset="UTF-8">
@@ -123,8 +126,8 @@
                     </div>
                 </div>
                 <ul style="list-style:none;padding:0;margin:0;">
-                    <a href=""><li style="padding:14px;border-bottom:1px solid #eee;">แก้ไขโปรไฟล์</li></a>
-                    <a href=""><li style="padding:14px;border-bottom:1px solid #eee;">ประวัติการสั่งซื้อ</li></a>
+                                        <li><a href="edit_profile.php" style="padding:14px; text-decoration: none; color: #333; ">แก้ไขโปรไฟล์</a></li>
+                    <li><a href="order_history.php" style="padding:14px;text-decoration: none; color: #333; ">ประวัติการสั่งซื้อ</a></li> 
                 </ul>
                 <div style="text-align:center;padding:12px 0;">
                     <a href="logout.php" style="color:#c66;text-decoration:none;font-weight:600;">ออกจากระบบ</a>
@@ -196,8 +199,9 @@
                 if (wrap) {
                     wrap.classList.add('active-popup');
                     wrap.querySelectorAll('.form-box').forEach(f => f.style.display = 'none');
-                    const prof = wrap.querySelector('.form-box.profile');
-                    if (prof) prof.style.display = 'block';
+                    // Do not automatically display the profile box even if ?show=profile is present
+                    // const prof = wrap.querySelector('.form-box.profile');
+                    // if (prof) prof.style.display = 'block';
                     document.body.style.overflow = 'hidden';
                     // Remove query param from URL so refresh doesn't reopen it
                     if (window.history && window.history.replaceState) {
@@ -209,7 +213,6 @@
             }
         })();
     </script>
-
     <?php
     // Show simple messages after redirects
     if (isset($_GET['registered']) && $_GET['registered'] == '1') {

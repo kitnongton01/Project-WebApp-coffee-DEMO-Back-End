@@ -19,11 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($result && $result->num_rows > 0) {
         $user = $result->fetch_assoc();
-        // Support both hashed and plaintext stored passwords.
         $stored = $user['password'];
         $ok = false;
-        // First try password_verify (works for hashed passwords). If stored is plaintext,
-        // password_verify will simply return false and we then fallback to direct compare.
         if (!empty($stored) && password_verify($password, $stored)) {
             $ok = true;
         } elseif ($password === $stored) {
@@ -31,19 +28,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         if ($ok) {
-            // Successful login
             $_SESSION['username'] = $user['username'];
-            // Redirect back to index.php and show profile popup
-            header("Location: index.php?show=profile");
+            // Migrate any cart items created in this session to the logged-in user
+            $sess = session_id();
+            if ($sess) {
+                $migrate = $conn->prepare("UPDATE cart_items SET username = ? WHERE session_key = ? AND (username IS NULL OR username = '')");
+                if ($migrate) {
+                    $migrate->bind_param('ss', $_SESSION['username'], $sess);
+                    $migrate->execute();
+                    $migrate->close();
+                }
+            }
+
+            // Redirect back to the referring page (without query string) or to index.php
+            $redirect = 'index.php';
+            if (!empty($_SERVER['HTTP_REFERER'])) {
+                // remove any query string to avoid triggering popups like ?show=profile
+                $ref = $_SERVER['HTTP_REFERER'];
+                $parts = parse_url($ref);
+                if (isset($parts['scheme']) && isset($parts['host'])) {
+                    $redirect = $parts['path'];
+                    // if referrer path is relative, try to use full ref
+                    if (strpos($redirect, '/') !== 0) {
+                        $redirect = '/' . ltrim($redirect, '/');
+                    }
+                    // build absolute path relative to current host
+                    $redirect = $parts['scheme'] . '://' . $parts['host'] . $redirect;
+                } else {
+                    // fallback: use raw ref but strip query
+                    $redirect = strtok($ref, '?');
+                }
+            }
+            header("Location: $redirect");
             exit();
         } else {
-            // Wrong password
             header("Location: index.php?error=wrong_password");
             exit();
         }
     } else {
-        // User not found
         header("Location: index.php?error=not_found");
         exit();
     }
 }
+?>

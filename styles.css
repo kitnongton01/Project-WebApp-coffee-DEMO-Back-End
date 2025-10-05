@@ -3,7 +3,10 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Bai Jamjuree', 'Inter', sans-serif;
+  /* Prefer Inter for Latin text, fall back to Noto Sans Thai for Thai glyphs */
+  font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 body {
@@ -13,6 +16,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+
 }
 
 .Main {
@@ -105,7 +109,7 @@ body {
   object-fit: cover;
   border-radius: 50%;
   background: #f7f3ec;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
 .nav-list .btnpopup:hover {
@@ -463,8 +467,8 @@ button:disabled {
 
 #cartBadge {
   position: absolute;
-  top: 3px;
-  right: 5px;
+  top: 10px;
+  right: 8px;
   min-width: 20px;
   height: 20px;
   background: #c44;
@@ -704,6 +708,7 @@ button:disabled {
     transform: scale(0.92);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -1042,58 +1047,58 @@ footer .social-icons img:hover {
   width: 100%;
 }
 
-/* =================== RESPONSIVE =================== */
-@media (max-width: 600px) {
-  .Main {
-    width: 100vw;
-    margin: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
+  /* =================== RESPONSIVE =================== */
+  @media (max-width: 600px) {
+    .Main {
+      width: 100vw;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
 
-  .logo {
-    height: 60px;
-    padding: 20px;
-  }
+    .logo {
+      height: 60px;
+      padding: 20px;
+    }
 
-  .logo-hero img {
-    width: 180px;
-  }
+    .logo-hero img {
+      width: 180px;
+    }
 
-  .nav {
-    height: 60px;
-    padding: 0 10px;
-  }
+    .nav {
+      height: 60px;
+      padding: 0 10px;
+    }
 
-  .nav-list {
-    gap: 10px;
-  }
+    .nav-list {
+      gap: 10px;
+    }
 
-  .nav-list a,
-  .nav-list .btnpopup {
-    font-size: 14px;
-    padding: 0 2px;
-  }
+    .nav-list a,
+    .nav-list .btnpopup {
+      font-size: 14px;
+      padding: 0 2px;
+    }
 
-  .header .slide {
-    aspect-ratio: 1.5/1;
-  }
+    .header .slide {
+      aspect-ratio: 1.5/1;
+    }
 
-  .content-main {
-    padding: 10px;
-  }
+    .content-main {
+      padding: 10px;
+    }
 
-  .content-main img {
-    max-width: 100%;
-  }
+    .content-main img {
+      max-width: 100%;
+    }
 
-  .minimap {
-    max-width: 80%;
-    width: 90%;
-    border-radius: 20px;
-  }
+    .minimap {
+      max-width: 80%;
+      width: 90%;
+      border-radius: 20px;
+    }
 
-  .boxtext {
-    max-width: 100%;
+    .boxtext {
+      max-width: 100%;
+    }
   }
-}
