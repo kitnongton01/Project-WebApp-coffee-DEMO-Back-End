@@ -116,7 +116,7 @@ if (btnPopup) {
         // If user is logged in show profile, otherwise show login
         wrapper.classList.add('active-popup');
         if (window.isLoggedIn) {
-            // hide login/register and show profile
+            // hide login/register and show profile box
             const login = wrapper.querySelector('.form-box.login'); if (login) login.style.display = 'none';
             const reg = wrapper.querySelector('.form-box.register'); if (reg) reg.style.display = 'none';
             const prof = wrapper.querySelector('.form-box.profile'); if (prof) prof.style.display = 'block';
@@ -477,17 +477,14 @@ cartConfirmBtn && cartConfirmBtn.addEventListener('click', function () {
 document.addEventListener('DOMContentLoaded', function () {
     const pNew = document.getElementById('popupNewLink');
     const wrap = document.querySelector('.wrapper');
-    if (pNew && wrap) {
-        pNew.addEventListener('click', function (e) {
-            e.preventDefault();
-            wrap.classList.add('active-popup');
-            wrap.querySelectorAll('.form-box').forEach(f => f.style.display = 'none');
-            if (window.isLoggedIn) {
-                const prof = wrap.querySelector('.form-box.profile'); if (prof) prof.style.display = 'block';
-            } else {
-                const login = wrap.querySelector('.form-box.login'); if (login) login.style.display = 'block';
+            if (pNew && wrap) {
+                pNew.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    wrap.classList.add('active-popup');
+                    wrap.querySelectorAll('.form-box').forEach(f => f.style.display = 'none');
+                    // Do not auto-show profile even if logged in; user can open profile manually
+                    const login = wrap.querySelector('.form-box.login'); if (login) login.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
             }
-            document.body.style.overflow = 'hidden';
-        });
-    }
 });

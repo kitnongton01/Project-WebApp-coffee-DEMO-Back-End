@@ -2,17 +2,22 @@
 <html lang="en">
 
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>สถานที่</title>
+
 </head>
 
 <body>
+    <?php session_start(); ?>
     <div class="Main">
-       <!-- Seciton Header -->
+        <!-- Seciton Header -->
         <div class="header">
             <div class="logo">
                 <div class="logo-hero"><a href="index.php"><img src="img/logo.png" alt="LOGO"></a></div>
@@ -59,15 +64,15 @@
 
             <div class="form-box login">
                 <h2>เข้าสู่ระบบ</h2>
-                <form action="#" method="">
+                <form action="login.php" method="POST">
                     <div class="input-box">
                         <span class="icon"></span>
-                        <input type="text" required>
+                        <input type="text" name="username" required>
                         <label>Username</label>
                     </div>
                     <div class="input-box">
                         <span class="icon"></span>
-                        <input type="password" required>
+                        <input type="password" name="password" required>
                         <label>Password</label>
                     </div>
                     <div class="remember-forgot">
@@ -83,20 +88,20 @@
 
             <div class="form-box register">
                 <h2>สมัครสมาชิก</h2>
-                <form action="#" method="">
+                <form action="register.php" method="POST">
                     <div class="input-box">
                         <span class="icon"></span>
-                        <input type="text" required>
+                        <input type="text" name="username" required>
                         <label>Username</label>
                     </div>
                     <div class="input-box">
                         <span class="icon"></span>
-                        <input type="text" required>
+                        <input type="text" name="email" required>
                         <label>Email</label>
                     </div>
                     <div class="input-box">
                         <span class="icon"></span>
-                        <input type="password" required>
+                        <input type="password" name="password" required>
                         <label>Password</label>
                     </div>
                     <div class="remember-forgot">
@@ -107,6 +112,25 @@
                         <p>โปรดตรวจสอบความเรียบร้อยก่อนกดส่งข้อมูล <a href="#" class="login-link">เข้าสู่ระบบ</a></p>
                     </div>
                 </form>
+            </div>
+            <!-- Static Profile box (kept hidden until user opens it) -->
+            <div class="form-box profile" style="display:none;">
+                <h2 style="text-align:center;">โปรไฟล์ของฉัน</h2>
+                <div style="text-align:center;padding:8px 0 18px 0;border-bottom:1px solid #eee;">
+                    <img src="img/หน้าแรก/USER.png" alt="USER" style="width:84px;height:84px;object-fit:cover;border-radius:50%;display:block;margin:6px auto;">
+                    <div style="margin-top:10px;color:#7a5f57;font-weight:600;letter-spacing:1px;">
+                        <?php echo isset($_SESSION['username']) ? htmlspecialchars($_SESSION['username']) : 'USER'; ?>
+                    </div>
+                </div>
+
+
+                <ul style="list-style:none;padding:0;margin:0;">
+                    <li><a href="edit_profile.php" style="padding:14px; text-decoration: none; color: #333; ">แก้ไขโปรไฟล์</a></li>
+                    <li><a href="order_history.php" style="padding:14px;text-decoration: none; color: #333; ">ประวัติการสั่งซื้อ</a></li>
+                </ul>
+                <div style="text-align:center;padding:12px 0;">
+                    <a href="logout.php" style="color:#c66;text-decoration:none;font-weight:600;">ออกจากระบบ</a>
+                </div>
             </div>
         </div>
 
@@ -161,7 +185,53 @@
         </footer>
 
     </div>
+    <script>
+        // expose login state to client-side script
+        window.isLoggedIn = <?php echo isset($_SESSION['username']) ? 'true' : 'false'; ?>;
+    </script>
     <script src="app.js"></script>
+    <script>
+        // If redirected with ?show=profile, open the profile popup automatically (same behavior as index.php)
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('show') === 'profile') {
+                const wrap = document.querySelector('.wrapper');
+                if (wrap) {
+                    wrap.classList.add('active-popup');
+                    wrap.querySelectorAll('.form-box').forEach(f => f.style.display = 'none');
+                    // create or show profile box
+                    let prof = wrap.querySelector('.form-box.profile');
+                    if (!prof) {
+                        prof = document.createElement('div');
+                        prof.className = 'form-box profile';
+                        prof.style.display = 'block';
+                        prof.innerHTML = `
+                            <h2 style="text-align:center;">โปรไฟล์ของฉัน</h2>
+                            <div style="text-align:center;padding:8px 0 18px 0;border-bottom:1px solid #eee;">
+                                <img src="img/หน้าแรก/USER.png" alt="USER" style="width:84px;height:84px;object-fit:cover;border-radius:50%;display:block;margin:6px auto;">
+                                <div style="margin-top:10px;color:#7a5f57;font-weight:600;letter-spacing:1px;">` + (<?php echo isset($_SESSION['username']) ? 'true' : 'false'; ?> ? '<?php echo isset($_SESSION['username']) ? addslashes(htmlspecialchars($_SESSION['username'])) : "USER"; ?>' : 'USER') + `</div>
+                            </div>
+                            <ul style="list-style:none;padding:0;margin:0;">
+                                <a href=""><li style="padding:14px;border-bottom:1px solid #eee;">แก้ไขโปรไฟล์</li></a>
+                                <a href=""><li style="padding:14px;border-bottom:1px solid #eee;">ประวัติการสั่งซื้อ</li></a>
+                            </ul>
+                            <div style="text-align:center;padding:12px 0;">
+                                <a href="logout.php" style="color:#c66;text-decoration:none;font-weight:600;">ออกจากระบบ</a>
+                            </div>`;
+                        wrap.appendChild(prof);
+                    } else {
+                        prof.style.display = 'block';
+                    }
+                    document.body.style.overflow = 'hidden';
+                    if (window.history && window.history.replaceState) {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('show');
+                        window.history.replaceState({}, document.title, url.toString());
+                    }
+                }
+            }
+        })();
+    </script>
     <?php
     // Show simple messages after redirects
     if (isset($_GET['registered']) && $_GET['registered'] == '1') {
