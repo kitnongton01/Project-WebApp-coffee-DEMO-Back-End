@@ -22,8 +22,10 @@ $session_key = session_id();
 try {
     // Prepare SQL statement - verify ownership before deleting
     if ($username) {
-        $stmt = $conn->prepare("DELETE FROM cart_items WHERE id = ? AND username = ?");
-        $stmt->bind_param("is", $id, $username);
+        // If the user is logged in, allow deletion of items that belong to their account
+        // OR items that were added in the same session (guest items shown after login)
+        $stmt = $conn->prepare("DELETE FROM cart_items WHERE id = ? AND (username = ? OR session_key = ?)");
+        $stmt->bind_param("iss", $id, $username, $session_key);
     } else {
         $stmt = $conn->prepare("DELETE FROM cart_items WHERE id = ? AND session_key = ?");
         $stmt->bind_param("is", $id, $session_key);

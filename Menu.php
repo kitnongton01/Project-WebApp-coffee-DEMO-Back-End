@@ -216,14 +216,13 @@
                 </div>
             </div>
         </div>
-        <hr>
         <div class="slider-container">
 
-            <div class="slider" id="cardSlider">
+            <div class="slider no-slider" id="cardSlider">
                 <div class="card">
-                    <img src="img/สั่งเมนู/เมนู/Mint Mocha.png" alt="">
+                    <img src="img/สั่งเมนู/เมนู/Mint Mocha.png" alt="Mint Mocha">
                     <div class="textcard">
-                        <h3>Mint Mocha</h3>
+                        <h3>&nbsp; Mint &nbsp; Mocha</h3>
                         <p>เย็น 60 บาท</p>
                         <a href="#">เพิ่ม</a>
                     </div>
@@ -251,15 +250,13 @@
                 </div>
             </div>
         </div>
-        <hr>
         <div class="shop">
             <h3>เมนูกาแฟ</h3>
         </div>
-        <hr>
         <div class="list-menu">
             <div class="slider-container">
 
-                <div class="slider" id="cardSlider">
+                <div class="slider no-slider" id="cardSlider">
                     <div class="card"><img src="img/สั่งเมนู/เมนู/Americano.png" alt="">
                         <div class="textcard">
                             <h3>Americano</h3>
@@ -279,24 +276,24 @@
                     <div class="card"><img src="img/สั่งเมนู/เมนู/Latte.png" alt="">
                         <div class="textcard">
                             <h3>Latte</h3>
-                            <p>ร้อน50 บาท</p>
-                            <p>ร้อน60 บาท</p>
+                            <p>ร้อน 50 บาท</p>
+                            <p>เย็น 60 บาท</p>
                             <a href="#">เพิ่ม</a>
                         </div>
                     </div>
                     <div class="card"><img src="img/สั่งเมนู/เมนู/Espresso.png" alt="">
                         <div class="textcard">
                             <h3>Espresso</h3>
-                            <p>40 บาท</p>
-                            <p>50 บาท</p>
+                            <p>ร้อน 40 บาท</p>
+                            <p>เย็น 50 บาท</p>
                             <a href="#">เพิ่ม</a>
                         </div>
                     </div>
                     <div class="card"><img src="img/สั่งเมนู/เมนู/Cappuccino.png" alt="">
                         <div class="textcard">
                             <h3>Cappuccino</h3>
-                            <p>ร้อน40 บาท</p>
-                            <p>ร้อน55 บาท</p>
+                            <p>ร้อน 40 บาท</p>
+                            <p>เย็น 55 บาท</p>
                             <a href="#">เพิ่ม</a>
                         </div>
                     </div>
@@ -752,9 +749,9 @@
     }
     if (isset($_GET['error'])) {
         $err = $_GET['error'];
-        if ($err === 'empty') echo '<div class="msg error">กรุณากรอกข้อมูลให้ครบถ้วน</div>';
-        if ($err === 'wrong_password') echo '<div class="msg error">รหัสผ่านไม่ถูกต้อง</div>';
-        if ($err === 'not_found') echo '<div class="msg error">ไม่พบบัญชีผู้ใช้</div>';
+        // if ($err === 'empty') echo '<div class="msg error">กรุณากรอกข้อมูลให้ครบถ้วน</div>';
+        // if ($err === 'wrong_password') echo '<div class="msg error">รหัสผ่านไม่ถูกต้อง</div>';
+        // if ($err === 'not_found') echo '<div class="msg error">ไม่พบบัญชีผู้ใช้</div>';
     }
     ?>
 </body>

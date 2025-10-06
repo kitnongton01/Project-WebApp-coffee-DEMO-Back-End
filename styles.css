@@ -379,6 +379,17 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Hide scrollbar and disable dragging for sliders marked .no-slider (menu lists) */
+.slider.no-slider {
+  overflow: hidden !important; /* hide scroll bar */
+  cursor: default;
+}
+.slider.no-slider .slides,
+.slider.no-slider > * {
+  /* ensure children lay out normally but do not overflow horizontally */
+  overflow: visible;
+}
+
 .slider.dragging {
   cursor: grabbing;
   scroll-behavior: auto;
@@ -386,7 +397,7 @@ body {
 
 .card {
   min-width: 200px;
-  width: 300px;
+  width: 100px;
   height: 400px;
   background-color: #d8c6b2;
   border-radius: 10px;
@@ -536,6 +547,28 @@ button:disabled {
 .popup-cart-list {
   width: 100%;
   margin-bottom: 1.1rem;
+}
+
+/* Make cart list scrollable when there are many items */
+.popup-cart-list {
+  max-height: 46vh; /* limit height to viewport fraction */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 6px; /* space for scrollbar */
+}
+
+.popup-cart-content {
+  max-height: 80vh; /* ensure popup doesn't exceed viewport */
+  overflow: hidden; /* inner list will scroll */
+}
+
+/* Optional: thin custom scrollbar for modern browsers */
+.popup-cart-list::-webkit-scrollbar {
+  width: 8px;
+}
+.popup-cart-list::-webkit-scrollbar-thumb {
+  background: rgba(60,43,35,0.12);
+  border-radius: 6px;
 }
 
 .popup-cart-item {
